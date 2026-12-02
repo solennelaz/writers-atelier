@@ -105,7 +105,7 @@ export default function App() {
 function Brand({ compact }: { compact?: boolean }) {
   return (
     <a href="#/desk" className="block leading-tight">
-      <span className="eyebrow block">{compact ? '' : IS_FRIENDS ? 'Test version' : 'Private studio'}</span>
+      <span className="eyebrow block">{compact ? '' : 'Private studio'}</span>
       <span className={`font-display italic ${compact ? 'text-xl' : 'mt-1 block text-[1.7rem]'}`}>The Writer’s Atelier</span>
     </a>
   );

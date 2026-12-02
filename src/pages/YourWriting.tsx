@@ -2,6 +2,7 @@ import { ArrowRight, Check, Square, StopCircle, Wand2 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import ChatbotImport from '../components/ChatbotImport';
 import DriveSync from '../components/DriveSync';
+import NotesSync from '../components/NotesSync';
 import { ClassBadge, Empty, PageHeader } from '../components/ui';
 import { categoryLabel } from '../content/categories';
 import { buildPatternPrompt, LANGUAGES, MAX_TEXT_CHARS, parsePatterns, type FoundPattern } from '../lib/findPatterns';
@@ -75,6 +76,13 @@ export default function YourWriting() {
     setTitle('');
   };
 
+  const showFound = (r: { found: FoundPattern[]; dropped: number; work: string }) => {
+    setAdded(null);
+    setResults(r);
+    setKeep(new Set(r.found.map((f) => f.entry.id)));
+    requestAnimationFrame(() => document.getElementById('found-h')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
   const toggle = (id: string) =>
     setKeep((k) => {
       const n = new Set(k);
@@ -91,15 +99,9 @@ export default function YourWriting() {
           : 'Bring in the patterns a chatbot has noticed in your English. Each one you keep becomes an exercise.'}
       </PageHeader>
 
-      <div className="mb-6">
-        <DriveSync
-          onFound={(r) => {
-            setAdded(null);
-            setResults(r);
-            setKeep(new Set(r.found.map((f) => f.entry.id)));
-            requestAnimationFrame(() => document.getElementById('found-h')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-          }}
-        />
+      <div className="mb-6 space-y-6 empty:hidden">
+        <DriveSync onFound={showFound} />
+        <NotesSync onFound={showFound} />
       </div>
 
       {!sample ? (

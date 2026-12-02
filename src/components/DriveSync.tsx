@@ -1,21 +1,16 @@
 import { Check, FolderOpen, RefreshCw, Square, StopCircle, Wand2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { buildPatternPrompt, parsePatterns, type FoundPattern } from '../lib/findPatterns';
-import { DRIVE_SERVER, docsQuery, docText, driveErrorMessage, folderIdFromLink, MAX_DOCS_PER_RUN, parseFileList, pendingDocs, splitText, type DriveDoc } from '../lib/driveSync';
+import type { FoundPattern } from '../lib/findPatterns';
+import { runPatterns, SAMPLE_ERRORS } from '../lib/patternRun';
+import { DRIVE_SERVER, docsQuery, docText, driveErrorMessage, folderIdFromLink, MAX_DOCS_PER_RUN, parseFileList, pendingDocs, type DriveDoc } from '../lib/driveSync';
 import { useStore } from '../state/store';
 
 // "Your Google Docs" (friends edition): read drafts from one Drive folder with the
 // writer's own Google Drive connector, then find patterns in the docs they tick.
 
 type Mcp = { callTool(server: string, tool: string, input?: unknown, options?: { signal?: AbortSignal }): Promise<{ payload?: unknown }> };
-type SampleJson = { json(input: string, opts?: { signal?: AbortSignal; modelTier?: string; cache?: boolean }): Promise<unknown> };
 
 const DAY_MS = 20 * 60 * 60 * 1000;
-const SAMPLE_ERRORS: Record<string, string> = {
-  not_granted: 'Claude wasn’t allowed for this page. Allow Claude in the Atelier’s permissions, then try again.',
-  rate_limited: 'Too many requests just now. Wait a minute and try again.',
-  invalid_json: 'Claude’s answer couldn’t be read. Try again.',
-};
 
 export default function DriveSync({ onFound }: { onFound: (r: { found: FoundPattern[]; dropped: number; work: string }) => void }) {
   const { state, update, sample } = useStore();
@@ -91,41 +86,21 @@ export default function DriveSync({ onFound }: { onFound: (r: { found: FoundPatt
     if (!chosen.length) return;
     ctl.current = new AbortController();
     const signal = ctl.current.signal;
-    const known = new Set(state.notebook.map((e) => e.original));
-    const found: FoundPattern[] = [];
-    let dropped = 0;
     setError(null);
-    try {
-      for (const [i, d] of chosen.entries()) {
-        setBusy(`Reading ${i + 1} of ${chosen.length}: ${d.title}`);
-        let text: string;
-        try {
-          text = docText((await mcp.callTool(DRIVE_SERVER, 'read_file_content', { fileId: d.id }, { signal })).payload);
-        } catch (e) {
-          const code = (e as { code?: string }).code;
-          if (code !== 'cancelled') setError(driveErrorMessage(code));
-          break;
-        }
-        for (const part of splitText(text)) {
-          const raw = await (sample as SampleJson).json(buildPatternPrompt(part, state.preferences.nativeLanguage), { signal, modelTier: 'default', cache: false });
-          const r = parsePatterns(raw, part, d.title);
-          dropped += r.dropped;
-          for (const f of r.found) {
-            if (known.has(f.entry.original)) continue;
-            known.add(f.entry.original);
-            found.push(f);
-          }
-        }
-        markSeen([d]);
-      }
-    } catch (e) {
-      const code = (e as { code?: string }).code;
-      if (code !== 'cancelled') setError((code && SAMPLE_ERRORS[code]) || 'Something went wrong while Claude was reading. Try again.');
-    } finally {
-      setBusy(null);
-      ctl.current = null;
-    }
-    if (found.length || dropped) onFound({ found, dropped, work: chosen.length === 1 ? chosen[0].title : `${chosen.length} Google Docs` });
+    const r = await runPatterns({
+      sample,
+      sources: chosen,
+      getText: async (d) => docText((await mcp.callTool(DRIVE_SERVER, 'read_file_content', { fileId: d.id }, { signal })).payload),
+      done: (d) => markSeen([d]),
+      known: new Set(state.notebook.map((e) => e.original)),
+      nativeLanguage: state.preferences.nativeLanguage,
+      signal,
+      progress: setBusy,
+    });
+    setBusy(null);
+    ctl.current = null;
+    if (r.error && r.error.code !== 'cancelled') setError(r.error.stage === 'read' ? driveErrorMessage(r.error.code) : (r.error.code && SAMPLE_ERRORS[r.error.code]) || 'Something went wrong while Claude was reading. Try again.');
+    if (r.found.length || r.dropped) onFound({ found: r.found, dropped: r.dropped, work: chosen.length === 1 ? chosen[0].title : `${chosen.length} Google Docs` });
   };
 
   const toggle = (id: string) =>

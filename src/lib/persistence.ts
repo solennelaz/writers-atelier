@@ -25,6 +25,8 @@ export interface StorageDriver {
   readLibrary?(): Promise<unknown[]>;
   /** Full text of one library piece, read on demand. */
   readPiece?(fileId: string, parts: number): Promise<string>;
+  /** Removes a library piece and its text from storage (kit: synced notes, once read or skipped). */
+  forgetPiece?(fileId: string, parts: number): Promise<void>;
   /** New notebook entries / exercises found in the writer's drafts by the daily review (cloud only). */
   readQueue?(name: 'entries' | 'exercises'): Promise<unknown[]>;
   clearQueue?(name: 'entries' | 'exercises', ids: string[]): Promise<void>;
@@ -141,6 +143,10 @@ export function cloudDriver(db: ArtifactDb, userId: string): StorageDriver {
       }
       return out.join('');
     },
+    async forgetPiece(fileId, parts) {
+      for (let i = 0; i < parts; i++) await driveParts.doc(`${fileId}-${i}`).delete().catch(() => undefined);
+      await driveDocs.doc(fileId).delete();
+    },
     async readQueue(name) {
       const c = db.collection(`data/users/${userId}/inbox/${name}`);
       if (!c.get) return [];
@@ -194,6 +200,10 @@ export function withLocalFallback(cloud: StorageDriver, local: StorageDriver = l
       }
       await local.save(json);
     },
+    // The synced library (kit: Apple Notes) lives in the cloud area only.
+    readLibrary: cloud.readLibrary && (() => cloud.readLibrary!()),
+    readPiece: cloud.readPiece && ((id, n) => cloud.readPiece!(id, n)),
+    forgetPiece: cloud.forgetPiece && ((id, n) => cloud.forgetPiece!(id, n)),
   };
 }
 
