@@ -76,12 +76,12 @@ else {
 Script.complete();
 
 function widget() {
-  const ink = Color.dynamic(new Color("#2b2320"), new Color("#efe6dc"));
-  const muted = Color.dynamic(new Color("#7a6c64"), new Color("#a89a90"));
-  const wine = Color.dynamic(new Color("#7d2a3c"), new Color("#d58a9a"));
+  const ink = new Color("#efe6dc");
+  const muted = new Color("#a89a90");
+  const wine = new Color("#e08fa1");
   const family = config.widgetFamily || "medium";
   const w = new ListWidget();
-  w.backgroundColor = Color.dynamic(new Color("#f7f1ea"), new Color("#1f1a18"));
+  w.backgroundColor = new Color("#1f1a18");
   w.setPadding(14, 16, 14, 16);
   w.url = "scriptable:///run/" + encodeURIComponent(Script.name()) + "?list=" + current.id + "&word=" + encodeURIComponent(word);
   w.refreshAfterDate = new Date((slot + 1) * MINUTES * 60e3);
@@ -127,8 +127,7 @@ async function showList(list, focus) {
       '</div><div class="e">“' + esc(ex) + '”</div></li>').join("") + '</ul></section>').join("");
   const chips = LISTS.map((l) => '<button class="chip' + (l.id === list.id ? ' on' : '') + '" data-id="' + l.id + '">' + esc(l.title) + '</button>').join("");
   const html = '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>' +
-    ':root{--bg:#f7f1ea;--ink:#2b2320;--mu:#7a6c64;--wine:#7d2a3c;--rule:#e4d9cd;--hi:#efe2d3}' +
-    '@media(prefers-color-scheme:dark){:root{--bg:#1f1a18;--ink:#efe6dc;--mu:#a89a90;--wine:#d58a9a;--rule:#3a312d;--hi:#2c2421}}' +
+    ':root{--bg:#1f1a18;--ink:#efe6dc;--mu:#a89a90;--wine:#e08fa1;--rule:#3a312d;--hi:#2c2421;color-scheme:dark}' +
     'body{margin:0;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font:15px -apple-system,system-ui,sans-serif}' +
     'h1{font:28px Georgia,serif;margin:0 0 4px}.b{color:var(--mu);margin:0 0 14px}' +
     '.nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;margin:0 -16px 6px}' +

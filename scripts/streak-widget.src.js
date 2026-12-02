@@ -39,7 +39,7 @@ Script.complete();
 function buildWidget(state, n) {
   const w = new ListWidget();
   w.setPadding(0, 0, 0, 0);
-  w.backgroundColor = new Color("#f7f1e8");
+  w.backgroundColor = new Color("#1f1a18");
   w.backgroundImage = drawBook(state, n);
   w.url = ATELIER + "#today"; // opens today’s practice
   const midnight = shift(1); midnight.setHours(0, 0, 30, 0);
@@ -71,14 +71,14 @@ function drawBook(state, n) {
   };
   const dashed = (x, y, w, h) => {
     rect(x, y, w, h, "#fffdf6");
-    const seg = (x1, y1, x2, y2) => { const len = Math.hypot(x2 - x1, y2 - y1), steps = Math.floor(len / 4.5); for (let i = 0; i < steps; i++) { const a = i / steps, b = (i + .55) / steps; line(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * b, y1 + (y2 - y1) * b, "#7d2a3c", 1.2); } };
+    const seg = (x1, y1, x2, y2) => { const len = Math.hypot(x2 - x1, y2 - y1), steps = Math.floor(len / 4.5); for (let i = 0; i < steps; i++) { const a = i / steps, b = (i + .55) / steps; line(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a, x1 + (x2 - x1) * b, y1 + (y2 - y1) * b, "#e08fa1", 1.2); } };
     seg(x, y, x + w, y); seg(x + w, y, x + w, y + h); seg(x + w, y + h, x, y + h); seg(x, y + h, x, y);
   };
   const quill = (ox, oy, s) => {
     const Q = (x, y) => P(ox + x * s, oy + y * s);
     const p = new Path(); p.move(Q(33, 4)); p.addCurve(Q(10, 29), Q(21, 6), Q(13, 16)); p.addLine(Q(13, 30)); p.addCurve(Q(33, 4), Q(16, 19), Q(24, 11)); p.closeSubpath();
-    fill(p, col("#7d2a3c"));
-    const nib = new Path(); nib.move(Q(10, 29)); nib.addLine(Q(7, 36)); stroke(nib, col("#2b2320"), 1.6 * s);
+    fill(p, col("#e08fa1"));
+    const nib = new Path(); nib.move(Q(10, 29)); nib.addLine(Q(7, 36)); stroke(nib, col("#efe6dc"), 1.6 * s);
   };
   const page = (x, y) => { rect(x, y, 15, 20, "#fffdf6", "#c9bfa8", .8); [[6, 9], [10, 7], [14, 9]].forEach(([dy, l]) => line(x + 3, y + dy, x + 3 + l, y + dy, "#3b2e5a", .9)); };
   const sparkle = (x, y, c) => { const p = new Path(); p.move(P(x, y - 5)); p.addLine(P(x + 1.3, y - 1.3)); p.addLine(P(x + 5, y)); p.addLine(P(x + 1.3, y + 1.3)); p.addLine(P(x, y + 5)); p.addLine(P(x - 1.3, y + 1.3)); p.addLine(P(x - 5, y)); p.addLine(P(x - 1.3, y - 1.3)); p.closeSubpath(); fill(p, col(c)); };
@@ -92,18 +92,18 @@ function drawBook(state, n) {
   if (n === 0) {
     dashed(56, 34, 46, 62); quill(90, 26, .9);
   } else if (n < 7) {
-    const curve = new Path(); curve.move(P(6, 52)); curve.addQuadCurve(P(152, 52), P(79, 68)); stroke(curve, col("#a89a8a"), 1);
+    const curve = new Path(); curve.move(P(6, 52)); curve.addQuadCurve(P(152, 52), P(79, 68)); stroke(curve, col("#5a4d47"), 1);
     for (let i = 0; i < 7; i++) {
       const x = 10 + i * 20.5, y = 53 + Math.sin((i + .5) / 7 * Math.PI) * 7;
       if (i < n) page(x, y);
       if (i === n && !today) dashed(x, y, 15, 20);
-      rect(x + 6, y - 3, 3, 7, i < n || (i === n && !today) ? "#c98a5e" : "#d9cfc2", null, 0, 1);
+      rect(x + 6, y - 3, 3, 7, i < n || (i === n && !today) ? "#c98a5e" : "#4a3f3a", null, 0, 1);
       if (i === n - 1 && today) { seal(x + 15, y + 21); shine(x + 8, y + 4); }
       if (i === n && !today) quill(x + 6, y - 22, .6);
     }
   } else {
     const vols = Math.floor(n / 30), cur = n % 30, t = 7 + cur * 1.1;
-    const spines = ["#7d2a3c", "#3b5a8e", "#2f6b55", "#a8572e"];
+    const spines = ["#9c3a50", "#3b5a8e", "#2f6b55", "#a8572e"];
     const shelfTop = 116 - Math.min(vols, 3) * 9;
     for (let i = 0; i < Math.min(vols, 3); i++) {
       rect(30 + i * 4, 108 - i * 9, 96 - i * 8, 8, spines[i % 4], null, 0, 2);
@@ -122,17 +122,15 @@ function drawBook(state, n) {
     else { dashed(120, y - 30, 18, 24); quill(124, y - 54, .7); }
   }
 
-  text(14, 30, n, "serif", 28, "#2b2320");
-  text(19 + String(n).length * 16, 30, n === 1 ? "day" : "days", "sans", 11, "#7a6c64");
+  text(14, 30, n, "serif", 28, "#efe6dc");
+  text(19 + String(n).length * 16, 30, n === 1 ? "day" : "days", "sans", 11, "#a89a90");
   if (today) {
-    text(79, 134, "Today’s page is written", "italic", 11.5, "#2f7a4f", "middle");
-    text(79, 149, "+1 page · " + n + " days in a row", "sans", 10.5, "#5b8c5a", "middle");
+    text(79, 142, "Today’s page is written", "italic", 12.5, "#9fd3a8", "middle");
   } else if (n === 0) {
-    text(79, 134, "Write page one", "italic", 11.5, "#7d2a3c", "middle");
-    text(79, 149, "Your book starts today", "sans", 10.5, "#9b4a5d", "middle");
+    text(79, 134, "Write page one", "italic", 12.5, "#e08fa1", "middle");
+    text(79, 149, "Your book starts today", "sans", 10.5, "#a89a90", "middle");
   } else {
-    text(79, 134, "Today’s page is still blank", "italic", 11.5, "#7d2a3c", "middle");
-    text(79, 149, "Write it to make " + (n + 1) + " days", "sans", 10.5, "#9b4a5d", "middle");
+    text(79, 142, "Today’s page is still blank", "italic", 12.5, "#e08fa1", "middle");
   }
   return ctx.getImage();
 }
@@ -142,11 +140,10 @@ function celebration(state, n) {
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Caveat:wght@700&display=swap">
 <style>
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#f7f1e8;font-family:-apple-system,system-ui,sans-serif;color:#2b2320}
-@media (prefers-color-scheme: dark){body{background:#1c1715;color:#efe6dc}p{color:#a8998f!important}}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#1c1715;font-family:-apple-system,system-ui,sans-serif;color:#efe6dc}
 svg{width:min(78vw,340px);height:auto;border-radius:44px;box-shadow:0 10px 40px rgba(60,30,20,.18)}
 h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:28px;margin:0;text-align:center}
-p{margin:0;color:#76685f;font-size:15px;text-align:center;max-width:30ch}
+p{margin:0;color:#a8998f;font-size:15px;text-align:center;max-width:30ch}
 ${BOOK_CSS}
 </style></head><body>
 <svg id="w" viewBox="0 0 158 158"></svg>
@@ -159,6 +156,6 @@ const H = "font-family:Caveat,cursive";
 const streak = () => (S.state === 'zero' ? 0 : S.n);
 const done = () => S.state === 'done';
 ${BOOK_JS}
-document.getElementById('w').innerHTML = '<rect width="158" height="158" fill="#f7f1e8"/>' + bookGrow();
+document.getElementById('w').innerHTML = '<rect width="158" height="158" fill="#1f1a18"/>' + bookGrow();
 </script></body></html>`;
 }
