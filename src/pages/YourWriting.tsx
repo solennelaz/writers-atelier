@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Square, StopCircle, Wand2 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import ChatbotImport from '../components/ChatbotImport';
+import DriveSync from '../components/DriveSync';
 import { ClassBadge, Empty, PageHeader } from '../components/ui';
 import { categoryLabel } from '../content/categories';
 import { buildPatternPrompt, LANGUAGES, MAX_TEXT_CHARS, parsePatterns, type FoundPattern } from '../lib/findPatterns';
@@ -89,6 +90,17 @@ export default function YourWriting() {
           ? 'Paste a piece you wrote in English. Claude finds your recurring patterns, tells real errors apart from deliberate choices, and writes an exercise for each one you keep.'
           : 'Bring in the patterns a chatbot has noticed in your English. Each one you keep becomes an exercise.'}
       </PageHeader>
+
+      <div className="mb-6">
+        <DriveSync
+          onFound={(r) => {
+            setAdded(null);
+            setResults(r);
+            setKeep(new Set(r.found.map((f) => f.entry.id)));
+            requestAnimationFrame(() => document.getElementById('found-h')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+          }}
+        />
+      </div>
 
       {!sample ? (
         <Empty title="Reading a pasted text needs Claude">

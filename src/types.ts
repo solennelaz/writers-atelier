@@ -203,6 +203,10 @@ export interface UserPreferences {
   nativeLanguage?: string;
   /** Shows "Light my widget" after practice (the iPhone streak widget is set up). */
   streakWidget?: boolean;
+  /** Google Docs folder the Atelier reads drafts from (friends edition, via the viewer's Google Drive connector). */
+  driveFolder?: { id: string; checkedAt?: string };
+  /** Docs already read or skipped, keyed by Drive file id, with the version (modifiedTime) that was read. */
+  driveSeen?: Record<string, string>;
 }
 
 export interface AppState {

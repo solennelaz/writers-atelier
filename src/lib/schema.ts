@@ -149,6 +149,8 @@ export const preferencesSchema = z.object({
   aiConsent: z.boolean(),
   nativeLanguage: z.string().max(60).optional(),
   streakWidget: z.boolean().optional(),
+  driveFolder: z.object({ id: z.string().regex(/^[A-Za-z0-9_-]{10,100}$/), checkedAt: iso.optional() }).optional(),
+  driveSeen: z.record(z.string().regex(/^[A-Za-z0-9_-]{10,100}$/), z.string().max(40)).optional(),
 });
 
 export const DEFAULT_PREFERENCES = {

@@ -21,15 +21,26 @@ Clone this repository into `~/Documents/writers-atelier-kit`. If the folder alre
 Publish `app/index.html` as a **new private artifact** with the Artifact tool:
 
 - `files`: every entry of `app/files.json` (published path → source path, relative to the kit folder)
-- `capabilities`: `{"db": {}, "user": {}, "sample": {}}`
+- `capabilities`: `{"db": {}, "user": {}, "sample": {}, "mcp": {"servers": [{"server": "Google Drive", "tools": ["search_files", "read_file_content"]}]}}`
   - `db` + `user`: their patterns and progress are saved in their own private storage
   - `sample`: lets the Atelier ask Claude to find patterns in a text they paste, only when they press the button
+  - `mcp`: lets the Atelier list and read Google Docs in one folder they choose, with their own Google Drive connection. Read-only: it can't change, share or delete anything
 - `icon`: `book`
 - `description`: `My English writing practice: patterns from my own writing, daily exercises and word lists.`
 
 Keep the artifact link: the widgets need it. Tell the writer the link, and that it is private to them.
 
-## 3 · Widgets (iPhone, optional)
+## 3 · Google Docs (optional)
+
+Ask whether they write in Google Docs. If they do:
+
+1. They connect Google Drive to Claude themselves: claude.ai → Settings → Connectors → Google Drive. Don't do this for them.
+2. In their Atelier, they open **Your Writing** → **Your Google Docs**, paste the link of the folder their drafts are in, and press **Use this folder**. Subfolders are included.
+3. When Claude asks whether the Atelier may use Google Drive, they choose Allow.
+
+After that, the Atelier checks the folder once a day when they open it and lists the docs that are new or changed. Claude reads only the docs they tick, up to five at a time. Their texts are not saved in the Atelier, only the patterns they keep.
+
+## 4 · Widgets (iPhone, optional)
 
 Only if they chose `streak`, `words` or `both`. Widgets need:
 
@@ -50,12 +61,12 @@ Each script writes the widget into Scriptable's iCloud folder. Then tell them, s
 3. Long-press the new widget → Edit widget → Script: pick the Atelier script.
 4. For the streak: in the Atelier's **Settings**, tick "I use the streak widget on my iPhone". After each practice session, tap **Light my widget** so the widget counts the day.
 
-## 4 · Finish
+## 5 · Finish
 
 Tell them, briefly:
 
 - their Atelier link, and that it also opens in the Claude app on their phone;
-- to start on **Your Writing**: paste a text, or import the list from a chatbot that has corrected their English;
+- to start on **Your Writing**: paste a text, connect their Google Docs folder, or import the list from a chatbot that has corrected their English;
 - that the starter pack is there to begin with, and their own patterns will soon matter more.
 
-Google Docs and Apple Notes syncing are not ready yet. If they ask, say they are coming and that pasting works today.
+Apple Notes syncing is not ready yet. If they ask, say it is coming and that pasting works today.
