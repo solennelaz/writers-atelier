@@ -1,0 +1,389 @@
+[
+ {
+  "id": "instead-of-very",
+  "title": "Instead of “very + adjective”",
+  "blurb": "One precise adjective usually beats very or really plus a weak one.",
+  "category": "vocabulary-range",
+  "replaces": "very",
+  "sources": [
+   "https://www.dictionary.com/e/s/writing-overused-words/",
+   "https://kindlepreneur.com/words-to-avoid-in-writing/",
+   "https://litreactor.com/columns/8-words-to-seek-and-destroy-in-your-writing"
+  ],
+  "words": [
+   {
+    "word": "exhausted",
+    "sense": "very tired, drained",
+    "example": "By the last encore the drummer was too exhausted to lift his sticks."
+   },
+   {
+    "word": "furious",
+    "sense": "very angry",
+    "example": "The chef was furious when the fish order arrived three hours late."
+   },
+   {
+    "word": "freezing",
+    "sense": "very cold",
+    "example": "The platform was freezing, so we waited in the station café instead."
+   },
+   {
+    "word": "starving",
+    "sense": "very hungry (informal)",
+    "example": "We reached the village starving and ordered everything on the board."
+   },
+   {
+    "word": "delighted",
+    "sense": "very pleased",
+    "example": "She was delighted to find the old cinema still showing silent films."
+   },
+   {
+    "word": "terrified",
+    "sense": "very frightened",
+    "example": "He was terrified of the cable car but took it anyway."
+   },
+   {
+    "word": "spotless",
+    "sense": "very clean, without a mark",
+    "example": "The kitchen was spotless by midnight, every copper pan back on its hook."
+   },
+   {
+    "word": "filthy",
+    "sense": "very dirty",
+    "example": "After the festival our boots were filthy and our tent was worse."
+   },
+   {
+    "word": "enormous",
+    "sense": "very big",
+    "example": "An enormous chandelier hung over the stalls like a frozen firework."
+   },
+   {
+    "word": "minute",
+    "sense": "very small (my-NEWT)",
+    "example": "The hotel room was minute, but the balcony looked straight onto the square."
+   },
+   {
+    "word": "deafening",
+    "sense": "very loud",
+    "example": "The applause was deafening, and the soprano bowed a third time."
+   },
+   {
+    "word": "scorching",
+    "sense": "very hot (weather, ground)",
+    "example": "By noon the cobbles were scorching and the market had emptied."
+   },
+   {
+    "word": "exquisite",
+    "sense": "very beautiful and delicate",
+    "example": "The pastry was exquisite, each layer as thin as tissue paper."
+   },
+   {
+    "word": "ancient",
+    "sense": "very old",
+    "example": "An ancient tram rattled past, its brass rails polished by a century of hands."
+   }
+  ]
+ },
+ {
+  "id": "instead-of-get",
+  "title": "Instead of “get / got”",
+  "blurb": "Get does a dozen jobs; a precise verb shows which one you mean.",
+  "category": "vocabulary-range",
+  "replaces": "get / got",
+  "sources": [
+   "https://sites.scranton.edu/writingcenter/?p=967",
+   "https://www.tes.com/teaching-resource/avoid-the-overused-words-got-nice-and-thing-13332131"
+  ],
+  "words": [
+   {
+    "word": "receive",
+    "sense": "be given or sent",
+    "example": "She received the contract the morning after her audition in Leeds."
+   },
+   {
+    "word": "earn",
+    "sense": "get money or respect by working",
+    "example": "He earned more busking in one August week than in a month of teaching."
+   },
+   {
+    "word": "fetch",
+    "sense": "go and bring back",
+    "example": "I ran upstairs to fetch a jumper before the boat left the pier."
+   },
+   {
+    "word": "collect",
+    "sense": "pick up from a place",
+    "example": "We collected the keys from a bakery two streets from the flat."
+   },
+   {
+    "word": "reach",
+    "sense": "arrive at a place",
+    "example": "We reached the summit just as the clouds lifted off the valley."
+   },
+   {
+    "word": "catch",
+    "sense": "get on a train, bus, plane",
+    "example": "If we leave now, we can still catch the last train to Ghent."
+   },
+   {
+    "word": "grow",
+    "sense": "slowly become (dark, cold, tired)",
+    "example": "The square grew quiet as the shops lowered their shutters one by one."
+   },
+   {
+    "word": "grasp",
+    "sense": "understand something difficult",
+    "example": "It took me years to grasp why the old tune made my father cry."
+   },
+   {
+    "word": "persuade",
+    "sense": "get someone to do something",
+    "example": "She persuaded the owner to let the band play past midnight."
+   },
+   {
+    "word": "manage",
+    "sense": "succeed in doing something hard",
+    "example": "Somehow we managed to find a table on the busiest night of the year."
+   },
+   {
+    "word": "obtain",
+    "sense": "get with effort (formal)",
+    "example": "Obtaining a work permit took longer than learning the language."
+   },
+   {
+    "word": "recover",
+    "sense": "get better, get back",
+    "example": "The town took a decade to recover from the closure of the mill."
+   }
+  ]
+ },
+ {
+  "id": "instead-of-nice",
+  "title": "Instead of “nice” and “good”",
+  "blurb": "Say what kind of nice: pleasant to be with, to eat, to look at, or to sit in.",
+  "category": "vocabulary-range",
+  "replaces": "nice / good",
+  "sources": [
+   "https://uwaterloo.ca/writing-and-communication-centre/blog/post/power-synonyms-good-bad-and-between",
+   "https://sites.scranton.edu/writingcenter/?p=967",
+   "https://www.tes.com/teaching-resource/avoid-the-overused-words-got-nice-and-thing-13332131"
+  ],
+  "words": [
+   {
+    "word": "charming",
+    "sense": "pleasant in an attractive way",
+    "example": "The town was charming in daylight and a little eerie after dark."
+   },
+   {
+    "word": "pleasant",
+    "sense": "agreeable, enjoyable, mild",
+    "example": "It was a pleasant evening, warm enough to eat on the terrace."
+   },
+   {
+    "word": "cosy",
+    "sense": "warm, small and comfortable",
+    "example": "The bar was cosy, all candle stubs and mismatched armchairs."
+   },
+   {
+    "word": "thoughtful",
+    "sense": "considerate of others' needs",
+    "example": "It was thoughtful of her to leave a map and a loaf on the table."
+   },
+   {
+    "word": "generous",
+    "sense": "giving freely; large in amount",
+    "example": "The landlord poured generous measures and refused to take our money."
+   },
+   {
+    "word": "gracious",
+    "sense": "polite and kind, with dignity",
+    "example": "The conductor was gracious about the cellist's late entrance."
+   },
+   {
+    "word": "delicious",
+    "sense": "tasting very good",
+    "example": "The soup was delicious, smoky with paprika and sharp with lemon."
+   },
+   {
+    "word": "elegant",
+    "sense": "stylish and graceful",
+    "example": "The old hotel was elegant in a faded, slightly dusty way."
+   },
+   {
+    "word": "inviting",
+    "sense": "tempting you to enter or try",
+    "example": "The lit windows of the inn looked inviting after six hours on foot."
+   },
+   {
+    "word": "skilful",
+    "sense": "good at doing something",
+    "example": "He was a skilful accompanist who never let the piano drown the voice."
+   },
+   {
+    "word": "flattering",
+    "sense": "making someone look good",
+    "example": "The soft stage lights were flattering to everyone over forty."
+   },
+   {
+    "word": "worthwhile",
+    "sense": "good enough to justify effort",
+    "example": "The detour was worthwhile: the abbey had a choir rehearsing inside."
+   },
+   {
+    "word": "convivial",
+    "sense": "friendly, lively and sociable",
+    "example": "Dinner was convivial, and nobody noticed the last tram had gone."
+   }
+  ]
+ },
+ {
+  "id": "instead-of-feel",
+  "title": "Instead of “felt + emotion”",
+  "blurb": "Verbs that carry the feeling themselves, so you can drop the filter word felt.",
+  "category": "emotional-language",
+  "replaces": "feel / felt",
+  "sources": [
+   "https://kindlepreneur.com/words-to-avoid-in-writing/",
+   "https://www.goodreads.com/author_blog_posts/17447997-writing-rockface-the-filter-word-infection"
+  ],
+  "words": [
+   {
+    "word": "dread",
+    "sense": "fear something coming",
+    "example": "She dreaded the Monday meeting all through a sunny weekend."
+   },
+   {
+    "word": "resent",
+    "sense": "feel bitter about unfairness",
+    "example": "He resented every hour the new manager spent rewriting his menu."
+   },
+   {
+    "word": "relish",
+    "sense": "enjoy keenly, savour",
+    "example": "She relished the silence of the empty theatre before the doors opened."
+   },
+   {
+    "word": "seethe",
+    "sense": "be silently furious",
+    "example": "He seethed all the way home, rehearsing the reply he had not made."
+   },
+   {
+    "word": "brood",
+    "sense": "think unhappily for a long time",
+    "example": "For days he brooded over the review, reading it at every meal."
+   },
+   {
+    "word": "wince",
+    "sense": "flinch at pain or embarrassment",
+    "example": "I winced as the trumpet missed the high note in the final bar."
+   },
+   {
+    "word": "bristle",
+    "sense": "react with sudden irritation",
+    "example": "She bristled when the waiter explained the wine list to her slowly."
+   },
+   {
+    "word": "ache",
+    "sense": "want or miss painfully",
+    "example": "Months later he still ached for the noise of the old market."
+   },
+   {
+    "word": "falter",
+    "sense": "lose confidence, hesitate",
+    "example": "Her voice faltered on the second verse, then steadied and climbed."
+   },
+   {
+    "word": "glow",
+    "sense": "show warm pride or pleasure",
+    "example": "The baker glowed as the queue stretched out of the door."
+   },
+   {
+    "word": "squirm",
+    "sense": "be uncomfortably embarrassed",
+    "example": "We squirmed through the speech, staring hard at our dessert plates."
+   },
+   {
+    "word": "bask",
+    "sense": "enjoy praise or warmth",
+    "example": "The young violinist basked in the applause a second too long."
+   },
+   {
+    "word": "fret",
+    "sense": "worry restlessly",
+    "example": "He fretted about the weather until the first guests arrived dry."
+   }
+  ]
+ },
+ {
+  "id": "instead-of-start",
+  "title": "Instead of “started to / began to”",
+  "blurb": "Verbs that open an action with energy, or let you drop the start altogether.",
+  "category": "physical-action-verbs",
+  "replaces": "start / begin",
+  "sources": [
+   "https://litreactor.com/columns/8-words-to-seek-and-destroy-in-your-writing",
+   "https://www.grammarly.com/blog/writing-tips/overused-language-writing-suggestions"
+  ],
+  "words": [
+   {
+    "word": "set off",
+    "sense": "start a journey",
+    "example": "We set off before dawn, the car still smelling of yesterday's coffee."
+   },
+   {
+    "word": "set about",
+    "sense": "start a task purposefully",
+    "example": "She rolled up her sleeves and set about the mountain of dishes."
+   },
+   {
+    "word": "launch into",
+    "sense": "start speaking or doing eagerly",
+    "example": "Without a word of greeting, he launched into the story of his flight."
+   },
+   {
+    "word": "break into",
+    "sense": "suddenly start (a run, a smile)",
+    "example": "When the rain came, the whole queue broke into a run."
+   },
+   {
+    "word": "strike up",
+    "sense": "start playing or talking",
+    "example": "The band struck up a waltz and the square filled with dancers."
+   },
+   {
+    "word": "embark on",
+    "sense": "begin something long or ambitious",
+    "example": "At fifty she embarked on a second career as a cheesemaker."
+   },
+   {
+    "word": "take up",
+    "sense": "start a hobby or habit",
+    "example": "He took up the accordion the winter his restaurant closed."
+   },
+   {
+    "word": "kick off",
+    "sense": "start an event (informal)",
+    "example": "The festival kicked off with a parade of brass bands and stilt walkers."
+   },
+   {
+    "word": "stir",
+    "sense": "start to move or wake",
+    "example": "The street stirred at six as the first shutters rattled up."
+   },
+   {
+    "word": "plunge into",
+    "sense": "start something suddenly, wholeheartedly",
+    "example": "After the funeral he plunged into work and barely slept for weeks."
+   },
+   {
+    "word": "flare up",
+    "sense": "start suddenly and strongly",
+    "example": "An old argument flared up between the brothers over the dessert."
+   },
+   {
+    "word": "dawn on",
+    "sense": "start to be understood",
+    "example": "Halfway to the airport it dawned on me that the passports were at home."
+   }
+  ]
+ }
+]

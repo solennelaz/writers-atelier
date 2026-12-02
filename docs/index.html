@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Set up your Writer's Atelier</title>
+<meta name="description" content="A writing coach that learns from your own English writing. Set it up in your own Claude account in about ten minutes.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-gTrD+gaTXfXMJ0Za4x7mQJw63pm5k04ohaWk8MNvkww='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+/* One reading column, like a page of a notebook; steps are real sequence, so they are numbered. */
+:root{
+  --paper:#f7f4ef; --card:#fffdf9; --ink:#2a2224; --muted:#6c6164; --rule:#e3dbd2;
+  --wine:#7d2a3c; --wine-soft:#f4e6e9; --gold:#a07526; --ok:#2f6b4f;
+  --display:"Cormorant Garamond",Georgia,serif; --text:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#1c181a; --card:#252023; --ink:#efe8ea; --muted:#a99fa2; --rule:#3a3236;
+  --wine:#e48ea0; --wine-soft:#3a2329; --gold:#d6ae62; --ok:#7cc6a2; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--text)}
+.wrap{max-width:680px;margin:0 auto;padding-block:max(32px,env(safe-area-inset-top)) 64px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,7vw,3.2rem)}
+h2{font-size:1.75rem;display:flex;gap:.6rem;align-items:baseline}
+h2 .n{font-family:var(--text);font-size:.8rem;font-weight:600;color:var(--gold);letter-spacing:.08em}
+h3{font-size:1.25rem;margin-top:1.2rem}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 .4rem}
+.lede{color:var(--muted);font-size:1.08rem;margin:.8rem 0 0;max-width:60ch}
+section{margin-top:2.6rem}
+p{margin:.6rem 0}
+ul,ol{padding-left:1.2rem;margin:.6rem 0}
+li{margin:.3rem 0}
+.muted{color:var(--muted)}
+.rule{height:1px;background:var(--rule);margin:2.6rem 0 0}
+.src{list-style:none;padding:0;display:grid;gap:.5rem}
+.src li{display:grid;grid-template-columns:1.4rem 1fr;gap:.4rem;margin:0}
+.src .ok{color:var(--ok);font-weight:600}
+.src .soon{color:var(--muted)}
+.src .soon b{font-weight:500}
+.tag{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);border-radius:999px;padding:.05rem .5rem;color:var(--muted);margin-left:.3rem;white-space:nowrap}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-top:.8rem;border:0;padding:0}
+.choices legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choice span{display:block;height:100%;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:.7rem .85rem;font-size:.92rem;line-height:1.4}
+.choice b{display:block;font-family:var(--display);font-size:1.25rem;font-weight:600}
+.choice input:checked + span{border-color:var(--wine);background:var(--wine-soft)}
+.choice input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+.note{border-left:2px solid var(--gold);padding:.2rem 0 .2rem .9rem;margin-top:1rem;font-size:.95rem}
+.msg{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:1rem;margin-top:.8rem}
+.msg pre{margin:0;white-space:pre-wrap;word-break:break-word;font:.92rem/1.55 var(--mono)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.8rem}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;border:1px solid var(--wine);background:var(--wine);color:var(--card);padding:.55rem 1.2rem}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.status{font-size:.9rem;color:var(--ok);min-height:1.4em}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.1rem 1.2rem;margin-top:.8rem}
+.box ul{margin:.2rem 0}
+.try{margin-top:1.6rem}
+.try h3{margin-top:0}
+.btn{display:inline-block;margin-top:.4rem;font-weight:600;text-decoration:none;border-radius:999px;border:1px solid var(--wine);color:var(--wine);padding:.5rem 1.15rem}
+.btn:hover{background:var(--wine-soft)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+code{font:.9em var(--mono);background:var(--wine-soft);border-radius:4px;padding:.05rem .3rem}
+a{color:var(--wine)}
+footer{margin-top:3rem;font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">The Writer's Atelier</p>
+  <h1>Set up your Writer’s Atelier</h1>
+  <p class="lede">A writing coach that learns from your own English writing and turns your recurring mistakes into short daily exercises. You set it up once, in your own Claude account. It takes about ten minutes.</p>
+
+  <div class="box try">
+    <h3>Just want to try it?</h3>
+    <p>Open the browser version: no account, no setup. Patterns come in through the chatbot import (ChatGPT, Claude or Gemini). Your practice is saved in that browser only and doesn’t sync between devices.</p>
+    <a class="btn" href="try/">Try it in your browser</a>
+  </div>
+
+  <section aria-labelledby="need">
+    <h2 id="need"><span class="n">1</span> What you need</h2>
+    <ul>
+      <li>A Claude account on a paid plan (Pro or above), and the <a href="https://claude.com/download" rel="noopener noreferrer">Claude desktop app</a> for Mac or Windows.</li>
+      <li>For the widgets only: an iPhone or iPad with the free <a href="https://scriptable.app" rel="noopener noreferrer">Scriptable</a> app and iCloud Drive turned on.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="choose">
+    <h2 id="choose"><span class="n">2</span> Choose</h2>
+    <h3>Where your writing comes from</h3>
+    <ul class="src">
+      <li><span class="ok" aria-hidden="true">✓</span><span><b>Paste a text</b><span class="tag">ready</span><br><span class="muted">Paste any piece; Claude finds your patterns.</span></span></li>
+      <li><span class="ok" aria-hidden="true">✓</span><span><b>Import from a chatbot</b><span class="tag">ready</span><br><span class="muted">If ChatGPT, Claude or Gemini has been correcting your English, ask it for your list once.</span></span></li>
+      <li class="soon"><span aria-hidden="true">○</span><span><b>A Google Docs folder</b><span class="tag">coming soon</span></span></li>
+      <li class="soon"><span aria-hidden="true">○</span><span><b>An Apple Notes folder</b><span class="tag">coming soon</span></span></li>
+    </ul>
+
+    <h3>A widget for your iPhone home screen</h3>
+    <fieldset class="choices" id="widget">
+      <legend>Widget</legend>
+      <label class="choice"><input type="radio" name="widget" value="streak" id="w-streak" checked><span><b>Streak</b>a book that grows with each day you practise</span></label>
+      <label class="choice"><input type="radio" name="widget" value="words" id="w-words"><span><b>Words</b>a few words from your lists, changing through the day</span></label>
+      <label class="choice"><input type="radio" name="widget" value="both" id="w-both"><span><b>Both</b>streak and words</span></label>
+      <label class="choice"><input type="radio" name="widget" value="none" id="w-none"><span><b>None</b>no widget</span></label>
+    </fieldset>
+    <p class="note"><b>On Android?</b> Widgets need the Scriptable app, which is iPhone and iPad only. Choose <b>None</b>, then add a shortcut: open your Atelier link in Chrome with <code>#today</code> at the end, then menu → <i>Add to Home screen</i>. One tap opens today’s practice.</p>
+  </section>
+
+  <section aria-labelledby="copy">
+    <h2 id="copy"><span class="n">3</span> Copy your setup message</h2>
+    <div class="msg"><pre id="message"></pre></div>
+    <div class="row">
+      <button type="button" id="copy-btn">Copy</button>
+      <span class="status" id="copy-status" aria-live="polite"></span>
+    </div>
+    <p>Then:</p>
+    <ol>
+      <li>Open the Claude desktop app and go to the <b>Code</b> tab.</li>
+      <li>Pick a folder to work in (Documents is fine).</li>
+      <li>Paste the message and send it.</li>
+      <li>Claude will ask permission for a few steps, such as downloading the kit and publishing your Atelier. Read each request and allow it.</li>
+    </ol>
+    <p>At the end, Claude gives you the link to your Atelier. It also opens in the Claude app on your phone.</p>
+  </section>
+
+  <section aria-labelledby="first">
+    <h2 id="first"><span class="n">4</span> Your first day</h2>
+    <p>Open <b>Your Writing</b> and paste a text, or import your list from a chatbot. Then go to <b>Practice</b>.</p>
+    <p>Your Atelier starts with about 150 patterns and some word lists so you have something to practise on day one. Many of them come from a French speaker’s writing, so they lean towards mistakes common in French and other Romance languages (Spanish, Italian, Portuguese). Others are general traps for advanced writers from any language.</p>
+    <p>The point of this tool is to train on your own mistakes, in your own writing. So add your texts as soon as you can. The Atelier finds the patterns that are yours and builds your exercises from them. The starter pack is there to get you going, and you can hide any pattern that doesn’t apply to you.</p>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">What happens to your text</h2>
+    <div class="box">
+      <ul>
+        <li>Your Atelier is a private page in <b>your</b> Claude account. Nobody else can open it, including the person who made this kit.</li>
+        <li>A text you paste is sent to Claude, under your own account, only when you press <b>Find my patterns</b>. The text itself is not saved; only the patterns you choose to keep are.</li>
+        <li>The chatbot import is read inside the page and sent nowhere.</li>
+        <li>The widgets only receive your streak count and today’s date, never your writing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made by Solenne Lazare · Code and content free for non-commercial use · <a href="https://github.com/solennelaz/writers-atelier" rel="noopener noreferrer">Source on GitHub</a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  var REPO = 'https://github.com/solennelaz/writers-atelier';
+  var msg = document.getElementById('message');
+  var status = document.getElementById('copy-status');
+  function current() {
+    var el = document.querySelector('input[name="widget"]:checked');
+    return el ? el.value : 'none';
+  }
+  function render() {
+    msg.textContent = 'Set up my Writer’s Atelier from ' + REPO + ' by following SETUP.md in that repository. Widget: ' + current() + '.';
+    status.textContent = '';
+  }
+  document.getElementById('widget').addEventListener('change', render);
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    var text = msg.textContent;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(msg);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      status.textContent = 'Selected. Press Cmd+C (Mac) or Ctrl+C (Windows) to copy.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = 'Copied. Now paste it into the Code tab.'; }, selectIt);
+    } else selectIt();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
