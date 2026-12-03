@@ -59,7 +59,7 @@ Only if they chose `streak`, `words` or `both`. Widgets need:
 
 Then, from the kit folder:
 
-- Streak widget (a book that grows with each day of practice):
+- Streak widget (the day count, with a ring that fills through the week):
   `deno run --allow-read --allow-write --allow-env=HOME scripts/streak-widget.ts --atelier=<their Atelier link>`
 - Words widget (a few words from one list, changing through the day; tap to open the list):
   `deno run --allow-read --allow-write --allow-env=HOME scripts/widget.ts --atelier=<their Atelier link>`
@@ -70,6 +70,7 @@ Each script writes the widget into Scriptable's iCloud folder. Then tell them, s
 2. Long-press the home screen → **+** → Scriptable → choose the small size → Add widget.
 3. Long-press the new widget → Edit widget → Script: pick the Atelier script.
 4. For the streak: in the Atelier's **Settings**, tick "I use the streak widget on my iPhone". After each practice session, tap **Light my widget** so the widget counts the day.
+5. Optional, on the lock screen: long-press the lock screen → **Customise** → the widget area under the clock → Scriptable, then pick the Atelier script in the same way. The streak shows as a ring with the count; the words widget shows one word and its meaning.
 
 ## 6 · Finish
 

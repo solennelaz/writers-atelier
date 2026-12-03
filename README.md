@@ -9,7 +9,7 @@ A writing coach for people who write creatively in English as a second language.
 - **Finds your patterns.** Paste a text, or import the list of mistakes a chatbot (ChatGPT, Claude, Gemini) has been correcting for you. Each pattern becomes an exercise.
 - **Daily practice.** Short exercises that fit on a phone screen: fill the gap, choose the natural sentence, rewrite. Spaced repetition brings each one back before you forget it.
 - **Word lists.** Precise words for movement, touch, sound, light, feelings, and alternatives to overused words like *very*, *get* and *nice*.
-- **iPhone widgets (optional).** A streak widget (a book that grows with each day of practice) and a word widget.
+- **iPhone widgets (optional).** A streak widget (your day count, with a ring that fills through the week) and a word widget, on the home screen or the lock screen.
 
 ## About the starter pack
 
